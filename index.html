@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SREE — Electric Vehicles</title>
+  <meta name="description" content="SREE electric vehicles. Every part was designed to disappear into one line of light.">
+
+  <!-- Google Fonts: Archivo (variable width + weight), Inter (400), JetBrains Mono (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed Film Grain Overlay -->
+  <div class="film-grain" id="filmGrain" aria-hidden="true"></div>
+
+  <!-- Custom Headlight Cursor (desktop pointer: fine only) -->
+  <div class="headlight-cursor" id="headlightCursor" aria-hidden="true">
+    <div class="headlight-cursor__ring"></div>
+    <div class="headlight-cursor__dot"></div>
+    <span class="headlight-cursor__label mono-hud" id="headlightCursorLabel">VIEW</span>
+  </div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading experience">
+    <div class="preloader__wordmark">SREE</div>
+    <div class="preloader__track">
+      <div class="preloader__bar" id="preloaderBar"></div>
+    </div>
+    <div class="preloader__counter mono-hud" id="preloaderCounter">000</div>
+  </div>
+
+  <!-- Fixed Transparent Navigation (mix-blend-mode: difference) -->
+  <header class="site-nav" id="siteNav">
+    <a class="site-nav__brand" href="#hero" data-cursor="VIEW" aria-label="SREE home">SREE</a>
+    <nav aria-label="Primary navigation">
+      <ul class="site-nav__links">
+        <li>
+          <a class="site-nav__link mono-hud" href="#lineup" data-cursor="MENU">Models</a>
+        </li>
+        <li>
+          <a class="site-nav__link mono-hud" href="#dismantle" data-cursor="MENU">Technology</a>
+        </li>
+        <li>
+          <a class="site-nav__link mono-hud" href="#reserve" data-cursor="RESERVE">Reserve</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- SECTION 1 — HERO (Pinned Scrollytelling) -->
+    <section class="hero" id="hero" aria-label="SREE GT-E introduction">
+      <div class="hero__stage" id="heroStage">
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+        <!-- Sky Chapters Overlay (populated & updated by main.js from config.js) -->
+        <div class="hero__chapters" id="heroChapters"></div>
+
+        <!-- Left-Edge Telemetry HUD -->
+        <aside class="hero__hud" aria-label="Scroll telemetry">
+          <div class="hero__hud-chapters" id="heroHudChapters"></div>
+          <div class="hero__hud-telemetry">
+            <div class="hero__hud-metric">
+              <span class="hero__hud-label mono-hud">SPEED</span>
+              <span class="hero__hud-value mono-hud" id="hudSpeed">000 KM/H</span>
+            </div>
+            <div class="hero__hud-metric">
+              <span class="hero__hud-label mono-hud">DIST</span>
+              <span class="hero__hud-value mono-hud" id="hudDistance">0.0 KM</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pinned-progress" aria-hidden="true">
+          <div class="pinned-progress__fill" id="heroProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Static Reduced-Motion Fallback -->
+      <div class="hero__reduced-chapters" id="heroReduced"></div>
+    </section>
+
+    <!-- SECTION 2 — STATEMENT (100vh, not pinned) -->
+    <section class="statement" id="statement" aria-labelledby="statementTitle">
+      <div class="statement__inner">
+        <span class="statement__eyebrow mono-hud">02 — ENGINEERING</span>
+        <h2 class="statement__quote display-type" id="statementTitle" data-statement-text="Every part was designed to disappear into one line of light.">
+          Every part was designed to disappear into one line of light.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — DISMANTLE (Pinned Scrollytelling) -->
+    <section class="dismantle" id="dismantle" aria-labelledby="dismantleTitle">
+      <div class="dismantle__stage" id="dismantleStage">
+        <canvas class="dismantle__canvas" id="dismantleCanvas" aria-hidden="true"></canvas>
+
+        <div class="dismantle__header">
+          <h2 class="dismantle__title display-type" id="dismantleTitle" data-reveal-lines>
+            <span class="reveal-line"><span class="reveal-line__inner">Look closer.</span></span>
+          </h2>
+        </div>
+
+        <div class="dismantle__callouts" id="dismantleCallouts" aria-label="Vehicle architecture callouts"></div>
+
+        <div class="pinned-progress" aria-hidden="true">
+          <div class="pinned-progress__fill" id="dismantleProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Static Reduced-Motion Fallback -->
+      <div class="dismantle__reduced-pair" id="dismantleReduced"></div>
+    </section>
+
+    <!-- SECTION 4 — LINEUP (Hover Accordion, 100vh) -->
+    <section class="lineup" id="lineup" aria-labelledby="lineupTitle">
+      <div class="lineup__header">
+        <span class="lineup__eyebrow mono-hud">03 — THE LINEUP</span>
+        <h2 class="lineup__title display-type" id="lineupTitle" data-reveal-lines>
+          <span class="reveal-line"><span class="reveal-line__inner">Five ways to drive the night.</span></span>
+        </h2>
+      </div>
+      <div class="lineup__accordion" id="lineupAccordion" role="region" aria-label="SREE vehicle lineup"></div>
+    </section>
+
+    <!-- SECTION 5 — RESERVE (100vh) -->
+    <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
+      <div class="reserve__inner">
+        <h2 class="reserve__title display-type" id="reserveTitle" data-reveal-lines>
+          <span class="reveal-line"><span class="reveal-line__inner">Drive the night.</span></span>
+        </h2>
+        <p class="reserve__copy body-copy">
+          First production allocation opens Autumn 2026. Private specification sessions are scheduled in order of request.
+        </p>
+        <button
+          type="button"
+          class="reserve__btn mono-hud"
+          id="reserveTrigger"
+          aria-expanded="false"
+          aria-controls="reservePanel"
+          data-cursor="RESERVE"
+        >
+          RESERVE YOUR SREE
+        </button>
+
+        <div class="reserve__panel" id="reservePanel">
+          <form class="reserve__form" id="reserveForm">
+            <select class="reserve__select" id="reserveModelSelect" aria-label="Select model">
+              <option value="GT-E">01 / GT-E</option>
+              <option value="S">02 / S</option>
+              <option value="X">03 / X</option>
+              <option value="R">04 / R</option>
+              <option value="ONE">05 / ONE</option>
+            </select>
+            <input
+              type="email"
+              class="reserve__input"
+              id="reserveEmail"
+              placeholder="ENTER YOUR EMAIL"
+              aria-label="Email address"
+              required
+            >
+            <button type="submit" class="reserve__submit mono-hud" data-cursor="RESERVE">CONFIRM</button>
+          </form>
+          <div class="reserve__status mono-hud" id="reserveStatus" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <div class="site-footer__wordmark">SREE</div>
+        <p class="site-footer__copy mono-hud">© 2026 SREE (FICTIONAL BRAND)</p>
+      </div>
+
+      <div class="site-footer__col">
+        <span class="site-footer__heading mono-hud">MODELS</span>
+        <a class="site-footer__link mono-hud" href="#lineup" data-model-link="gt-e" data-cursor="VIEW">GT-E</a>
+        <a class="site-footer__link mono-hud" href="#lineup" data-model-link="s" data-cursor="VIEW">S</a>
+        <a class="site-footer__link mono-hud" href="#lineup" data-model-link="x" data-cursor="VIEW">X</a>
+        <a class="site-footer__link mono-hud" href="#lineup" data-model-link="r" data-cursor="VIEW">R</a>
+        <a class="site-footer__link mono-hud" href="#lineup" data-model-link="one" data-cursor="VIEW">ONE</a>
+      </div>
+
+      <div class="site-footer__col">
+        <span class="site-footer__heading mono-hud">TECHNOLOGY</span>
+        <a class="site-footer__link mono-hud" href="#statement" data-cursor="VIEW">Engineering</a>
+        <a class="site-footer__link mono-hud" href="#dismantle" data-cursor="VIEW">Architecture</a>
+        <a class="site-footer__link mono-hud" href="#dismantle" data-cursor="VIEW">Axial-Flux Drive</a>
+        <a class="site-footer__link mono-hud" href="#dismantle" data-cursor="VIEW">LED Signature</a>
+      </div>
+
+      <div class="site-footer__col">
+        <span class="site-footer__heading mono-hud">STUDIO</span>
+        <a class="site-footer__link mono-hud" href="#reserve" data-cursor="RESERVE">Allocation</a>
+        <a class="site-footer__link mono-hud" href="#hero" data-cursor="VIEW">Top of Page</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

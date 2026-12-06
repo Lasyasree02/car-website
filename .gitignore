@@ -1,0 +1,22 @@
+# Personal / unrelated local folders
+sri/
+
+# Original raw frame archives and pre-conversion assets
+*.zip
+*.zip.zip
+clip1frame/
+clip2frame/
+clip3frame/
+flowclipframe/
+car img.png
+e1.png
+e2.png
+k1.png
+k2.png
+k3.png
+k4.png
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
